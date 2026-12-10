@@ -19,11 +19,276 @@ header{max-width:none;padding:0}
 .contents{padding-top:25px;padding-bottom:8px}
 @media(max-width:650px){header{padding:0}.hero-inner,.contents{padding-left:20px;padding-right:20px}.facts{grid-template-columns:1fr;gap:10px}.hero h1{font-size:32px}}
 @media print{.hero{background:#fff}.hero-inner,.contents{padding:8px 0}.hero h1{font-size:26pt}.facts strong{font-size:18pt}}
+
+/* Live-Demo: bewusst im schlichten Stil der bestehenden Projektübersicht. */
+.demo-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0}
+.demo-field label{display:block;font-weight:700;margin-bottom:5px}
+.demo-field input,.demo-field select{width:100%;min-height:42px;padding:8px 10px;border:1px solid #888;background:#fff;color:#000;font:inherit}
+.demo-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.demo-actions button{padding:9px 15px;border:1px solid #000;background:#fff;color:#000;font:700 16px Calibri,Carlito,Aptos,Arial,sans-serif;cursor:pointer}
+.demo-actions button.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.demo-actions button:hover{filter:brightness(.95)}
+.demo-result{border-top:1px solid #888;border-bottom:1px solid #888;padding:12px 0;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.demo-result strong{display:block;font:700 23px Calibri,Carlito,Aptos,Arial,sans-serif}
+.demo-result span{font-size:15px;color:#333}
+.demo-notice{border-left:3px solid var(--orange);padding:8px 12px;margin:14px 0;color:#333}
+.demo-message{min-height:26px;margin:12px 0;font-weight:700}
+.demo-message.error{color:#a1261b}
+.demo-message.success{color:#176b43}
+.demo-table-wrap{overflow-x:auto}
+.demo-table td:first-child{width:auto}
+@media(max-width:650px){.demo-form,.demo-result{grid-template-columns:1fr}}
+@media print{.demo-actions{display:none}}
+
 </style></head>
-<body><header><div class="hero"><div class="hero-inner"><h1>Einführung eines Zeiterfassungssystems</h1><div class="facts"><div><strong>ca. 50</strong>Mitarbeitende</div><div><strong>CHF 90’000</strong>Planbudget (max. CHF 100’000)</div><div><strong>31.08.2027</strong>Geplanter Projektabschluss</div></div></div></div><div class="contents"><h2>Inhaltsverzeichnis</h2><nav aria-label="Inhaltsverzeichnis"><a href="#auftrag">1 Ausgangslage und Anforderungen</a><a href="#planung">2 Umsetzungsplanung</a><a href="#status">3 Projektstatus und Erkenntnisse</a><a href="#frage">4 Diskussion</a></nav></div></header>
+<body><header><div class="hero"><div class="hero-inner"><h1>Einführung eines Zeiterfassungssystems</h1><div class="facts"><div><strong>ca. 50</strong>Mitarbeitende</div><div><strong>CHF 90’000</strong>Planbudget (max. CHF 100’000)</div><div><strong>31.08.2027</strong>Geplanter Projektabschluss</div></div></div></div><div class="contents"><h2>Inhaltsverzeichnis</h2><nav aria-label="Inhaltsverzeichnis"><a href="#auftrag">1 Ausgangslage und Anforderungen</a><a href="#planung">2 Umsetzungsplanung</a><a href="#status">3 Projektstatus und Erkenntnisse</a><a href="#frage">4 Diskussion</a><a href="#demo">5 Live-Demonstration</a></nav></div></header>
 <main>
 <section id="auftrag"><h2>1&nbsp; <span class="heading">Ausgangslage und Anforderungen</span></h2><div class="two"><div><h3>1.1 Ist-Zustand</h3><p>Eine Engineering-Firma verarbeitet monatliche Stundenzettel manuell. Die Abrechnung auf Projekte ist aufwendig und unzuverlässig.</p></div><div><h3>1.2 Soll-Zustand</h3><p>Digitale Zeiterfassung mit Projektzuordnung, Gleitzeitsaldo und Auswertungen für Projektleitung, Entwicklungsleitung und Personalbüro.</p></div></div><h3>1.3 Anforderungen</h3><p>Beispiel aus dem Pflichtenheft: <strong>F-02 (Muss)</strong> – Die tägliche Arbeitszeit wird automatisch berechnet. Prüfkriterium: Das Ergebnis entspricht den eingegebenen Zeiten und Pausen.</p><h3>1.4 Lösungsvarianten</h3><p>Als Lösungsvarianten betrachten wir Standardsoftware, Low-Code und Individualentwicklung. Der Umsetzungsplan basiert auf dem Szenario Individualentwicklung; der definitive Variantenentscheid ist nicht nachgewiesen.</p></section>
 <section id="planung"><h2>2&nbsp; <span class="heading">Umsetzungsplanung</span></h2><p>Die Rahmenbedingungen umfassen ca. 50 Mitarbeitende, ein Planbudget von CHF 90’000 (Kostendach CHF 100’000) und den geplanten Projektabschluss am 31.08.2027.</p><h3>2.1 Vorgehensweise und Ausbaustufen</h3><p>Voranalyse und Konzept schaffen die Grundlagen. In der Realisierung sind drei Ausbaustufen vorgesehen:</p><div class="timeline"><div><h3>V1.0 – Prototyp</h3><small>Geplant bis 18.12.2026</small><p>Zeiterfassung und Projektzuordnung.</p></div><div><h3>V2 – Basisfunktionalität</h3><small>Geplant bis 03.03.2027</small><p>Kernfunktionen, Auswertungen und Berechtigungen.</p></div><div><h3>V3 – Erweiterte Funktionalität</h3><small>Geplant bis 23.06.2027</small><p>Abwesenheiten, Ressourcenplanung und weitere Funktionen.</p></div></div><p class="caption">Tabelle 1 Übersicht Ausbaustufen</p><h3>2.2 Terminplanung und Meilensteine</h3><p>Danach: fachliche Abnahme (26.07.2027), Produktivsetzung (13.08.2027) und Projektabschluss (31.08.2027).</p><p class="muted">32 Arbeitspakete · 10 Meilensteine · 94,5 geplante Personentage</p></section>
 <section id="status"><h2>3&nbsp; <span class="heading">Projektstatus und Erkenntnisse</span></h2><h3>3.1 Gesamtstatus im Überblick</h3><p><strong>Gelb – Klärungsbedarf</strong> (Statusbericht vom 13.11.2026). Die Planung liegt vor. Ist-Kosten, Ist-Aufwände und formale Freigaben sind nicht vollständig belegt.</p><h3>3.2 Erkenntnisse</h3><table><thead><tr><th>Was wir verbessern würden</th><th>Konkrete Massnahme</th></tr></thead><tbody><tr><td>Zu umfangreiche Dokumentation</td><td>Nur relevante Inhalte aufnehmen; Ziele von Rahmenbedingungen trennen.</td></tr><tr><td>Überschneidende Sicherheitsanforderungen</td><td>NF-06, NF-08 und NF-09 bündeln; Prüfkriterien beibehalten.</td></tr><tr><td>Termin- und Ressourcenplanung</td><td>Projektstart gemäss Rückmeldung überprüfen; Ferien, Aufwand und Freigaben berücksichtigen.</td></tr><tr><td>Fehlende Ist-Werte</td><td>Aufwände und Meilensteinfreigaben anhand von Nachweisen nachführen.</td></tr></tbody></table><p class="caption">Tabelle 2 Erkenntnisse und Massnahmen</p></section>
 <section id="frage"><h2>4&nbsp; <span class="heading">Diskussion</span></h2><p>Angenommen, die Freigabe von V1.0 verzögert sich um zwei Wochen. V2 ist bereits eingeplant. Startest du trotzdem mit der vollständigen Umsetzung von V2?</p><details><summary>Unser Vorgehen anzeigen</summary><p>Zuerst prüfen wir die Ursache und die Abhängigkeiten im Gantt-Diagramm. Unabhängige Aufgaben können gegebenenfalls weiterlaufen. Abhängige Aufgaben verschieben wir bis zur notwendigen Freigabe. Wir aktualisieren Termin- und Ressourcenplanung, beurteilen die Auswirkungen und stimmen die Änderungen mit dem Auftraggeber ab.</p></details><p>Unsere wichtigste Erkenntnis: Ein Terminplan allein reicht nicht. Erst überprüfte Ergebnisse und dokumentierte Ist-Werte ermöglichen eine belastbare Projektsteuerung.</p></section>
-</main><footer>Grundlagen: Aufgabenstellung Zeiterfassung, Voranalyse, Pflichtenheft, Umsetzungsplan (06.11.2026), Projektstatusbericht (13.11.2026) und Lehrerfeedback. Diese Übersicht wurde mit KI-Unterstützung erstellt.<div class="footline"><span>Version 1.0</span><span>M306</span><span>Projektübersicht</span></div></footer></body></html>
+
+<section id="demo">
+<h2>5&nbsp; <span class="heading">Live-Demonstration</span></h2>
+<p>Der folgende UI-Prototyp zeigt die drei grundlegenden Funktionen aus dem Pflichtenheft: Arbeitszeiten erfassen (F-01), die tägliche Arbeitszeit berechnen (F-02) und Arbeitszeiten aktiven Projekten zuordnen (F-03).</p>
+<div class="demo-notice"><strong>Hinweis zur Demonstration:</strong> Dies ist ein interaktiver UI-Prototyp. Die Buchungen werden nur für diese Browser-Sitzung simuliert. Es gibt keine Serveranbindung und keine dauerhafte Speicherung.</div>
+
+<h3>5.1 Arbeitszeit erfassen</h3>
+<div class="demo-form">
+  <div class="demo-field">
+    <label for="demoStart">Arbeitsbeginn</label>
+    <input id="demoStart" type="time" value="08:00">
+  </div>
+  <div class="demo-field">
+    <label for="demoEnd">Arbeitsende</label>
+    <input id="demoEnd" type="time" value="17:00">
+  </div>
+  <div class="demo-field">
+    <label for="demoPause">Pause in Minuten</label>
+    <input id="demoPause" type="number" min="0" max="1440" step="5" value="60">
+  </div>
+</div>
+
+<div class="demo-result" aria-live="polite">
+  <div><span>Bruttozeit</span><strong id="demoGross">9 h 00 min</strong></div>
+  <div><span>Pause</span><strong id="demoBreak">1 h 00 min</strong></div>
+  <div><span>Arbeitszeit netto</span><strong id="demoNet">8 h 00 min</strong></div>
+</div>
+
+<h3>5.2 Arbeitszeit Projekten zuordnen</h3>
+<p>Die Arbeitszeit wird im Beispiel auf zwei aktive Demo-Projekte verteilt. Die Summe der zugeordneten Stunden muss der berechneten Arbeitszeit entsprechen.</p>
+<div class="demo-form">
+  <div class="demo-field">
+    <label for="demoProject1">Projekt 1</label>
+    <select id="demoProject1">
+      <option value="Projekt A (Demo)" selected>Projekt A (Demo)</option>
+      <option value="Projekt B (Demo)">Projekt B (Demo)</option>
+      <option value="Projekt C (Demo)">Projekt C (Demo)</option>
+    </select>
+  </div>
+  <div class="demo-field">
+    <label for="demoHours1">Stunden Projekt 1</label>
+    <input id="demoHours1" type="number" min="0" max="24" step="0.25" value="5">
+  </div>
+  <div class="demo-field">
+    <label for="demoProject2">Projekt 2</label>
+    <select id="demoProject2">
+      <option value="Projekt A (Demo)">Projekt A (Demo)</option>
+      <option value="Projekt B (Demo)" selected>Projekt B (Demo)</option>
+      <option value="Projekt C (Demo)">Projekt C (Demo)</option>
+    </select>
+  </div>
+  <div class="demo-field">
+    <label for="demoHours2">Stunden Projekt 2</label>
+    <input id="demoHours2" type="number" min="0" max="24" step="0.25" value="3">
+  </div>
+</div>
+
+<div class="demo-actions">
+  <button type="button" id="demoCalculate">Arbeitszeit berechnen</button>
+  <button type="button" class="primary" id="demoBook">Buchung simulieren</button>
+  <button type="button" id="demoReset">Demo zurücksetzen</button>
+</div>
+<p id="demoMessage" class="demo-message" role="status" aria-live="polite">Beispiel bereit: 8 Stunden Arbeitszeit, verteilt auf zwei Demo-Projekte.</p>
+
+<h3>5.3 Simulierte Buchungen</h3>
+<div class="demo-table-wrap">
+<table class="demo-table">
+  <thead><tr><th>Nr.</th><th>Arbeitszeit</th><th>Pause</th><th>Netto</th><th>Projektzuordnung</th></tr></thead>
+  <tbody id="demoEntries"><tr><td colspan="5">Noch keine Buchung simuliert.</td></tr></tbody>
+</table>
+</div>
+</section>
+
+</main><footer>Grundlagen: Aufgabenstellung Zeiterfassung, Voranalyse, Pflichtenheft, Umsetzungsplan (06.11.2026), Projektstatusbericht (13.11.2026) und Lehrerfeedback. Diese Übersicht wurde mit KI-Unterstützung erstellt.<div class="footline"><span>Version 1.0</span><span>M306</span><span>Projektübersicht</span></div></footer>
+<script>
+(() => {
+  const byId = (id) => document.getElementById(id);
+  const bookings = [];
+
+  function timeToMinutes(value) {
+    if (!/^\d{2}:\d{2}$/.test(value || "")) return NaN;
+    const parts = value.split(":").map(Number);
+    return parts[0] * 60 + parts[1];
+  }
+
+  function formatDuration(minutes) {
+    const value = Math.max(0, Math.round(minutes));
+    const hours = Math.floor(value / 60);
+    const rest = value % 60;
+    return `${hours} h ${String(rest).padStart(2, "0")} min`;
+  }
+
+  function message(text, type) {
+    const el = byId("demoMessage");
+    el.textContent = text;
+    el.className = "demo-message" + (type ? " " + type : "");
+  }
+
+  function calculate() {
+    const start = timeToMinutes(byId("demoStart").value);
+    const end = timeToMinutes(byId("demoEnd").value);
+    const pause = Number(byId("demoPause").value);
+
+    if (!Number.isFinite(start) || !Number.isFinite(end)) {
+      return { error: "Bitte Arbeitsbeginn und Arbeitsende eingeben." };
+    }
+    if (end <= start) {
+      return { error: "Das Arbeitsende muss nach dem Arbeitsbeginn liegen. Übernacht-Buchungen sind in dieser Demo nicht vorgesehen." };
+    }
+    if (!Number.isInteger(pause) || pause < 0) {
+      return { error: "Die Pause muss als ganze, nicht negative Minutenzahl eingegeben werden." };
+    }
+
+    const gross = end - start;
+    if (pause > gross) {
+      return { error: "Die Pause darf nicht länger als die gesamte Zeitspanne sein." };
+    }
+
+    return { start, end, pause, gross, net: gross - pause };
+  }
+
+  function updateCalculation(showMessage = true) {
+    const result = calculate();
+    if (result.error) {
+      byId("demoGross").textContent = "–";
+      byId("demoBreak").textContent = "–";
+      byId("demoNet").textContent = "–";
+      if (showMessage) message(result.error, "error");
+      return null;
+    }
+    byId("demoGross").textContent = formatDuration(result.gross);
+    byId("demoBreak").textContent = formatDuration(result.pause);
+    byId("demoNet").textContent = formatDuration(result.net);
+    if (showMessage) message("Berechnet: " + formatDuration(result.net) + " Arbeitszeit.", "success");
+    return result;
+  }
+
+  function getProjectAllocation(expectedMinutes) {
+    const project1 = byId("demoProject1").value;
+    const project2 = byId("demoProject2").value;
+    const hours1 = Number(byId("demoHours1").value);
+    const hours2 = Number(byId("demoHours2").value);
+
+    if (!Number.isFinite(hours1) || !Number.isFinite(hours2) ||
+        hours1 < 0 || hours2 < 0 || hours1 > 24 || hours2 > 24) {
+      return { error: "Bitte gültige Stundenwerte zwischen 0 und 24 eingeben." };
+    }
+    if (hours1 > 0 && hours2 > 0 && project1 === project2) {
+      return { error: "Bitte für die beiden Buchungen unterschiedliche Projekte auswählen." };
+    }
+    if (hours1 === 0 && hours2 === 0) {
+      return { error: "Bitte mindestens einem Projekt Arbeitszeit zuordnen." };
+    }
+
+    const total = Math.round((hours1 + hours2) * 60);
+    if (total !== expectedMinutes) {
+      return { error: "Die Projektstunden ergeben " + formatDuration(total) +
+        ". Die berechnete Arbeitszeit beträgt " + formatDuration(expectedMinutes) +
+        ". Bitte die Zuordnung anpassen." };
+    }
+
+    const allocation = [];
+    if (hours1 > 0) allocation.push({ project: project1, minutes: Math.round(hours1 * 60) });
+    if (hours2 > 0) allocation.push({ project: project2, minutes: Math.round(hours2 * 60) });
+    return { allocation };
+  }
+
+  function renderBookings() {
+    const body = byId("demoEntries");
+    body.replaceChildren();
+
+    if (bookings.length === 0) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = 5;
+      cell.textContent = "Noch keine Buchung simuliert.";
+      row.appendChild(cell);
+      body.appendChild(row);
+      return;
+    }
+
+    bookings.forEach((booking, index) => {
+      const row = document.createElement("tr");
+      const cells = [
+        String(index + 1),
+        booking.start + "–" + booking.end,
+        formatDuration(booking.pause),
+        formatDuration(booking.net),
+        booking.allocation.map(item => item.project + ": " + formatDuration(item.minutes)).join(" · ")
+      ];
+      cells.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+    });
+  }
+
+  byId("demoCalculate").addEventListener("click", () => updateCalculation());
+
+  byId("demoBook").addEventListener("click", () => {
+    const result = updateCalculation();
+    if (!result) return;
+
+    const allocation = getProjectAllocation(result.net);
+    if (allocation.error) {
+      message(allocation.error, "error");
+      return;
+    }
+
+    bookings.push({
+      start: byId("demoStart").value,
+      end: byId("demoEnd").value,
+      pause: result.pause,
+      net: result.net,
+      allocation: allocation.allocation
+    });
+    renderBookings();
+    message("Buchung simuliert. Sie ist nur in dieser Browser-Sitzung sichtbar und wird nicht dauerhaft gespeichert.", "success");
+  });
+
+  byId("demoReset").addEventListener("click", () => {
+    byId("demoStart").value = "08:00";
+    byId("demoEnd").value = "17:00";
+    byId("demoPause").value = "60";
+    byId("demoProject1").value = "Projekt A (Demo)";
+    byId("demoHours1").value = "5";
+    byId("demoProject2").value = "Projekt B (Demo)";
+    byId("demoHours2").value = "3";
+    bookings.length = 0;
+    renderBookings();
+    updateCalculation(false);
+    message("Demo zurückgesetzt. Beispiel bereit: 8 Stunden auf zwei Demo-Projekte verteilt.", "success");
+  });
+
+  ["demoStart", "demoEnd", "demoPause"].forEach(id => {
+    byId(id).addEventListener("change", () => updateCalculation());
+  });
+
+  updateCalculation(false);
+})();
+</script>
+
+</body></html>
